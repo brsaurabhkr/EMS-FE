@@ -6,13 +6,13 @@ import * as z from "zod";
 
 // Shadcn UI Imports
 import { toast } from "sonner"; // Assuming you use Sonner for notifications
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Card, CardContent } from "../../components/ui/Card";
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "../../components/ui/Modal";
 import { Input } from "../../components/ui/Input";
 import { Label } from "../../components/ui/label";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "../../components/ui/Modal";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../components/ui/Table";
 
@@ -172,7 +172,7 @@ const Employee = ({ employees, onAddEmployee, onUpdateEmployee, onDeleteEmployee
               <TableBody>
                 {filteredData.map((emp: any) => (
                   <TableRow key={emp.id}>
-                    <TableCell className="font-medium">{emp.code}</TableCell>
+                    <TableCell >{emp.code}</TableCell>
                     <TableCell>{emp.name}</TableCell><TableCell>{emp.designation}</TableCell>
                     <TableCell><Badge variant={emp.status === "Active" ? "default" : "secondary"}>{emp.status}</Badge></TableCell>
                     <TableCell className="text-right">
