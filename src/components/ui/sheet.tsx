@@ -3,7 +3,7 @@ import * as React from "react"
 
 import { XIcon } from "lucide-react"
 import { cn } from "../../lib/utils"
-import { Button } from "../ui/Button"
+import { Button } from "../ui/button"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
