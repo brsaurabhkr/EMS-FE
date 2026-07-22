@@ -1,6 +1,6 @@
 import { Menu } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "../components/ui/Button";
+import { Button } from "../components/ui/button";
 
 type NavbarProps = {
   onToggleSidebar: () => void;

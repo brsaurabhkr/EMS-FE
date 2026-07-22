@@ -1,5 +1,5 @@
 import { CheckCircle2, ClipboardList, Clock3, Users } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
 
 const StatCard = ({ title, value, icon: Icon, color }: any) => (
   <Card className="hover:shadow-md transition-all border-l-4 w-full" style={{ borderLeftColor: color }}>
