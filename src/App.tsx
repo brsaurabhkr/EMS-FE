@@ -7,13 +7,13 @@ import "./index.css";
 import Navbar from "./layouts/Navbar";
 import Sidebar from "./layouts/Sidebar";
 
-import Dashboard from "./dashboard/Dashboard";
-import Designations from "./designation/Designations";
-import Employee from "./employee/Employee";
-import ForgotPassword from "./pages/ForgotPassword";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Tasks from "./tasks/Tasks";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
+import Login from "./pages/Auth/Login";
+import Register from "./pages/Auth/Register";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import Designations from "./pages/Designations/DesignationList";
+import Employee from "./pages/Employees/EmployeeList";
+import Tasks from "./pages/Tasks/TaskList";
 
 type Employee = {
   id: number;

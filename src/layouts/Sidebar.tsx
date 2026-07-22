@@ -2,7 +2,7 @@ import { Briefcase, ClipboardList, LayoutDashboard, LogOut, Users } from 'lucide
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
-import { Button } from "../components/ui/button";
+import { Button } from "../components/ui/Button";
 import { Sheet, SheetClose, SheetContent } from "../components/ui/sheet";
 
 const navItems = [

@@ -4,16 +4,16 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom"; // Link import kiya
 import * as z from "zod";
 
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
+import { Button } from "../../components/ui/Button";
+import { Input } from "../../components/ui/Input";
+import { Label } from "../../components/ui/label";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address."),
   password: z.string().min(6, "Password must be at least 6 characters."),
 });
 
-const Login = () => {
+const Login = () => {  
   const navigate = useNavigate();
   const [loginError, setLoginError] = useState("");
 
