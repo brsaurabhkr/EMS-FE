@@ -44,16 +44,8 @@ function App() {
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/" element={<Dashboard />} />
             <Route path="/designation" element={<Designations />} />
-            <Route
-              path="/employees"
-              element={
-                <Employee />
-              }
-            />
-            <Route
-              path="/tasks"
-              element={<Tasks employees={employees as any} />}
-            />
+            <Route path="/employees" element={<Employee />}/>
+            <Route path="/tasks" element={<Tasks employees={employees as any} />}/>
           </Routes>
         </main>
       </div>
