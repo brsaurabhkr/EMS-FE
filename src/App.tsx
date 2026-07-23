@@ -23,12 +23,10 @@ function App() {
   const hideLayout = ["/login", "/register", "/forgot-password"].includes(location.pathname);
 
   
-  const { employees, addEmployee, updateEmployee, deleteEmployee } = useEmployeeStore();
+  const { employees } = useEmployeeStore();
 
 
  
- 
-
   const toggleSidebar = () => setSidebarOpen((prev) => !prev);
   const closeSidebar = () => setSidebarOpen(false);
 
