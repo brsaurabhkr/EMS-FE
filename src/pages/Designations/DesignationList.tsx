@@ -3,6 +3,7 @@ import { Edit2, Plus, Search, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
+import { useDesignationStore } from "../../store/designationStore";
 
 // Shadcn UI Imports
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
@@ -58,11 +59,7 @@ const Designation = () => {
   const [search, setSearch] = useState("");
   const [editId, setEditId] = useState<number | null>(null);
   const [designationToDelete, setDesignationToDelete] = useState<number | null>(null);
-  const [designations, setDesignations] = useState([
-    { id: 1, name: "Admin", description: "System Administrator", status: "Active" },
-    { id: 2, name: "HR", description: "Human Resource Department", status: "Active" },
-    { id: 3, name: "Nurse", description: "Patient Care", status: "Inactive" },
-  ]);
+  const { designations, setDesignations } = useDesignationStore();
 
   // 2. React Hook Form
   const {

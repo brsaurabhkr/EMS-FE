@@ -1,5 +1,7 @@
 import { CheckCircle2, ClipboardList, Clock3, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
+import { useEmployeeStore } from "../../store/employeeStore";
+import { useTaskStore } from "../../store/taskStore";
 
 const StatCard = ({ title, value, icon: Icon, color }: any) => (
   <Card className="hover:shadow-md transition-all border-l-4 w-full" style={{ borderLeftColor: color }}>
@@ -15,7 +17,9 @@ const StatCard = ({ title, value, icon: Icon, color }: any) => (
   </Card>
 );
 
-const Dashboard = ({ employees = [], tasks = [] }: any) => {
+const Dashboard = () => {
+  const employees = useEmployeeStore((state) => state.employees);
+  const tasks = useTaskStore((state) => state.tasks);
   const stats = [
     { title: "Employees", value: employees.length, icon: Users, color: "#3b82f6" },
     { title: "Total Tasks", value: tasks.length, icon: ClipboardList, color: "#a855f7" },

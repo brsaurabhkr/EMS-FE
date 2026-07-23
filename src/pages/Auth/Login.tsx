@@ -67,7 +67,7 @@ const Login = () => {
 
           {loginError && <p className="text-red-500 text-sm text-center">{loginError}</p>}
 
-          <Button type="submit" className="w-full">Login</Button>
+          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700">Login</Button>
           
           {/* Register Link */}
           <p className="text-center text-sm text-gray-600">

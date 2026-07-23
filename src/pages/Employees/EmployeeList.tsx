@@ -3,9 +3,10 @@ import { Edit2, Plus, Search, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
+import { useEmployeeStore } from "../../store/employeeStore";
 
 // Shadcn UI Imports
-import { toast } from "sonner"; // Assuming you use Sonner for notifications
+import { toast } from "sonner";
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
@@ -30,11 +31,12 @@ type EmployeeFormValues = z.infer<typeof employeeSchema>;
 
 const designationOptions = ["Admin", "HR", "Nurse", "Caregiver", "Housekeeping", "Receptionist"];
 
-const Employee = ({ employees, onAddEmployee, onUpdateEmployee, onDeleteEmployee }: any) => {
+const Employee = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [editId, setEditId] = useState<number | null>(null);
   const [employeeToDelete, setEmployeeToDelete] = useState<number | null>(null);
+  const { employees, addEmployee, updateEmployee, deleteEmployee } = useEmployeeStore();
 
   const { register, handleSubmit, reset, control, setError, formState: { errors } } = useForm<EmployeeFormValues>({
     resolver: zodResolver(employeeSchema),
@@ -62,10 +64,10 @@ const Employee = ({ employees, onAddEmployee, onUpdateEmployee, onDeleteEmployee
     }
 
     if (editId !== null) {
-      onUpdateEmployee({ ...data, id: editId });
+      updateEmployee({ ...data, id: editId });
       toast.success("Success", { description: "Employee updated successfully." });
     } else {
-      onAddEmployee(data);
+      addEmployee(data);
       toast.success("Success", { description: "Employee added successfully." });
     }
     setIsDialogOpen(false);
@@ -76,7 +78,7 @@ const Employee = ({ employees, onAddEmployee, onUpdateEmployee, onDeleteEmployee
   );
 
   const confirmDelete = () => {
-    if (employeeToDelete !== null) onDeleteEmployee(employeeToDelete);
+    if (employeeToDelete !== null) deleteEmployee(employeeToDelete);
     setEmployeeToDelete(null);
   };
 

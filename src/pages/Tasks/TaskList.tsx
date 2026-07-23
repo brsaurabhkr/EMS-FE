@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
+import { useTaskStore } from "../../store/taskStore";
 
 // Shadcn UI Components
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../../components/ui/alert-dialog";
@@ -29,12 +30,13 @@ const taskSchema = z.object({
 
 type TaskFormValues = z.infer<typeof taskSchema>;
 
-const Task = ({ tasks, employees, onAddTask, onUpdateTask, onDeleteTask }: any) => {
+const Task = ({ employees }: any) => {
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
   const [taskToDelete, setTaskToDelete] = useState<number | null>(null);
+  const { tasks, addTask, updateTask, deleteTask } = useTaskStore();
 
   const form = useForm<TaskFormValues>({
     resolver: zodResolver(taskSchema),
@@ -44,14 +46,14 @@ const Task = ({ tasks, employees, onAddTask, onUpdateTask, onDeleteTask }: any) 
   const { control, handleSubmit, reset, formState: { errors } } = form;
 
   const onSubmit = (values: TaskFormValues) => {
-    editId !== null ? onUpdateTask({ ...values, id: editId }) : onAddTask(values);
+    editId !== null ? updateTask({ ...values, id: editId }) : addTask(values);
     toast.success(editId ? "Task updated!" : "Task created!");
     setShowForm(false);
     reset();
   };
 
   const confirmDelete = () => {
-    if (taskToDelete !== null) onDeleteTask(taskToDelete);
+    if (taskToDelete !== null) deleteTask(taskToDelete);
     setTaskToDelete(null);
   };
 
